@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacts</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#111;
+    color:#fff;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+/* Navigation */
+
+header{
+    width:100%;
+    background:#222;
+    padding:18px 70px;
+}
+
+nav{
+    display:flex;
+    justify-content:flex-end;
+    gap:35px;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    font-size:20px;
+    transition:.3s;
+}
+
+nav a:hover,
+.active{
+    color:#FFD000;
+}
+
+/* Main */
+
+.container{
+    width:90%;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:80px 0;
+}
+
+/* Left Side */
+
+.left{
+    width:48%;
+}
+
+.left h1{
+    font-size:60px;
+    font-weight:300;
+    margin-bottom:15px;
+}
+
+.left p{
+    font-size:28px;
+    color:#ddd;
+    line-height:1.4;
+}
+
+.line{
+    width:180px;
+    height:3px;
+    background:#FFD000;
+    margin:25px 0 60px;
+}
+
+.contact-info{
+    display:flex;
+    flex-direction:column;
+    gap:35px;
+}
+
+.info{
+    display:flex;
+    align-items:center;
+}
+
+.info img{
+    width:45px;
+    height:45px;
+    margin-right:18px;
+}
+
+.info span{
+    font-size:28px;
+}
+
+/* Right Side */
+
+.form-box{
+    width:420px;
+    background:#2a2a2a;
+    border-radius:35px;
+    padding:30px;
+    border:1px solid #777;
+    box-shadow:0 0 35px rgba(255,208,0,.45);
+}
+
+.form-box h2{
+    font-size:52px;
+    margin-bottom:25px;
+}
+
+input,
+textarea{
+    width:100%;
+    background:#1c1c1c;
+    border:1px solid #555;
+    border-radius:12px;
+    padding:15px;
+    color:white;
+    margin-bottom:15px;
+    font-size:17px;
+}
+
+textarea{
+    height:130px;
+    resize:none;
+}
+
+button{
+    display:block;
+    margin:auto;
+    width:180px;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#FFC107;
+    color:black;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#e0ac00;
+}
+
+/* Footer */
+
+footer{
+     background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.container{
+    flex-direction:column;
+    gap:50px;
+}
+
+.left,
+.form-box{
+    width:100%;
+}
+
+.left h1{
+    font-size:45px;
+}
+
+.left p{
+    font-size:22px;
+}
+
+.info span{
+    font-size:22px;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="About.html">About me</a>
+    <a href="Contact.html" class="active">Contacts</a>
+</nav>
+
+</header>
+
+<main class="container">
+
+<!-- Left Side -->
+
+<section class="left">
+
+<h1>Let's Work Together.</h1>
+
+<p>
+Feel free to reach out for collaborations<br>
+or commissions.
+</p>
+
+<div class="line"></div>
+
+<div class="contact-info">
+
+<div class="info">
+<img src="gmail.png" alt="Gmail">
+<span>rtcruz@feualabang.edu.ph</span>
+</div>
+
+<div class="info">
+<img src="messenger.png" alt="Messenger">
+<span>@Prinz Desmemes</span>
+</div>
+
+<div class="info">
+<img src="instagram.png" alt="Instagram">
+<span>@reein__</span>
+</div>
+
+</div>
+
+</section>
+
+<!-- Right Side -->
+
+<section>
+
+<div class="form-box">
+
+<h2>Contact Me</h2>
+
+<form id="contactForm">
+
+<input
+type="text"
+id="name"
+placeholder="Name"
+required>
+
+<input
+type="email"
+id="email"
+placeholder="Email"
+required>
+
+<textarea
+id="message"
+placeholder="Message"
+required></textarea>
+
+<button type="submit">
+Send Message
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Reiner | Website Portfolio</p>
+</footer>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    let name=document.getElementById("name").value.trim();
+    let email=document.getElementById("email").value.trim();
+    let message=document.getElementById("message").value.trim();
+
+    if(name==="" || email==="" || message===""){
+        alert("Please fill in all fields.");
+    }
+    else{
+        alert("Message sent successfully!");
+        this.reset();
+    }
+
+});
+</script>
+
+</body>
+</html>
